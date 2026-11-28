@@ -556,7 +556,7 @@ with tab2:
         "GEYER Smart Home."
     )
 
-    st.write("")
+    #st.write("")
 
     if not os.path.exists(PROGRAMMING_DIR):
 
@@ -629,7 +629,7 @@ with tab2:
                 else ""
             )
 
-            st.write("")
+            #st.write("")
 
             st.markdown(
                 f"### 📘 {title_text}"
@@ -665,7 +665,7 @@ with tab2:
                         if line:
                             st.markdown(f"• {line}")
 
-            st.write("---")
+            #st.write("---")
 
             # -------------------------------------------------
             # SCREENSHOTS
