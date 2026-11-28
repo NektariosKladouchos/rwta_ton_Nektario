@@ -574,27 +574,10 @@ with tab2:
             st.write("")
 
             st.markdown(
-                f"## 📘 {title_text}"
+                f"### 📘 {title_text}"
             )
 
             st.write("")
-
-            # -------------------------------------------------
-            # ΤΙ ΘΑ ΜΑΘΕΤΕ
-            # -------------------------------------------------
-
-            if learning_text:
-
-                st.success("✅ Τι θα μάθετε")
-
-                for line in learning_text.splitlines():
-
-                    line = line.strip()
-
-                    if line:
-                        st.markdown(f"• {line}")
-
-                st.write("")
 
             # -------------------------------------------------
             # ΠΕΡΙΓΡΑΦΗ
@@ -602,25 +585,27 @@ with tab2:
 
             with st.expander(
                 "📝 Περιγραφή Διαδικασίας",
-                expanded=True
+                expanded=False
             ):
                 st.write(description_text)
 
             # -------------------------------------------------
-            # VIDEO
+            # ΤΙ ΘΑ ΜΑΘΕΤΕ
             # -------------------------------------------------
 
-            video_url = data["video"].strip()
+            if learning_text:
 
-            if video_url:
+                with st.expander(
+                    "✅ Τι θα μάθετε",
+                    expanded=False
+                ):
 
-                st.write("")
+                    for line in learning_text.splitlines():
 
-                st.subheader(
-                    "🎬 Εκπαιδευτικό Βίντεο"
-                )
+                        line = line.strip()
 
-                st.video(video_url)
+                        if line:
+                            st.markdown(f"• {line}")
 
             st.write("---")
 
