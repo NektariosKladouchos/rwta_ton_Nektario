@@ -243,7 +243,7 @@ def render_carousel(title, items, key_prefix):
     if not items:
         return
 
-    st.subheader(title)
+    st.markdown(f"### {title}")
 
     state_key = f"{key_prefix}_step"
 
@@ -252,9 +252,9 @@ def render_carousel(title, items, key_prefix):
 
     idx = st.session_state[state_key]
 
-    # --------------------------------------------------
-    # HEADER
-    # --------------------------------------------------
+    # ==========================================
+    # STEP TITLE
+    # ==========================================
 
     st.markdown(
         f"### Βήμα {idx} από {len(items)}"
@@ -262,9 +262,9 @@ def render_carousel(title, items, key_prefix):
 
     st.progress(idx / len(items))
 
-    # --------------------------------------------------
+    # ==========================================
     # NAVIGATION
-    # --------------------------------------------------
+    # ==========================================
 
     col_left, col_center, col_right = st.columns([2, 1, 2])
 
@@ -300,30 +300,48 @@ def render_carousel(title, items, key_prefix):
             st.session_state[state_key] += 1
             st.rerun()
 
-    st.write("")
-
-    # --------------------------------------------------
-    # CURRENT STEP
-    # --------------------------------------------------
-
     item = items[idx - 1]
 
-    left_col, right_col = st.columns([3, 2])
+    st.write("")
 
-    # --------------------------------------------------
+    # ==========================================
     # IMAGE
-    # --------------------------------------------------
+    # ==========================================
 
-    with left_col:
+    col1, col2, col3 = st.columns([1, 6, 1])
+
+    with col2:
 
         st.image(
             item["img"],
-            use_container_width=True
+            width=780
         )
 
-    # --------------------------------------------------
+    # ==========================================
     # DESCRIPTION
-    # -----------------
+    # ==========================================
+
+    if item["caption"]:
+
+        st.markdown(
+            f"""
+            <div style="
+                background:#006f77;
+                color:white;
+                padding:16px;
+                border-radius:12px;
+                text-align:center;
+                font-size:16px;
+                font-weight:500;
+                margin-top:8px;
+                margin-bottom:15px;
+                line-height:1.5;
+            ">
+                {item["caption"]}
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 # ---------------------------------------------------------
 # TABS
 # ---------------------------------------------------------
