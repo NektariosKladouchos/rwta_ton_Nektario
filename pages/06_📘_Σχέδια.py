@@ -257,22 +257,10 @@ def render_carousel(title, items, key_prefix):
     # ==========================================
 
     st.markdown(
-        f"""
-        <h2 style="
-            text-align:center;
-            color:#1f2937;
-            margin-bottom:5px;
-        ">
-        Βήμα {idx} από {len(items)}
-        </h2>
-        """,
-        unsafe_allow_html=True
+        f"### Βήμα {idx} από {len(items)}"
     )
 
-    progress = idx / len(items)
-    st.progress(progress)
-
-    st.markdown("<br>", unsafe_allow_html=True)
+    st.progress(idx / len(items))
 
     # ==========================================
     # NAVIGATION
@@ -312,25 +300,25 @@ def render_carousel(title, items, key_prefix):
             st.session_state[state_key] += 1
             st.rerun()
 
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # ==========================================
-    # CURRENT ITEM
-    # ==========================================
-
     item = items[idx - 1]
 
-    left, center, right = st.columns([1, 8, 1])
+    st.write("")
 
-    with center:
+    # ==========================================
+    # IMAGE
+    # ==========================================
+
+    col1, col2, col3 = st.columns([1, 6, 1])
+
+    with col2:
 
         st.image(
             item["img"],
-            width=900
+            width=780
         )
 
     # ==========================================
-    # GEYER LEARNING BOX
+    # DESCRIPTION
     # ==========================================
 
     if item["caption"]:
@@ -340,22 +328,20 @@ def render_carousel(title, items, key_prefix):
             <div style="
                 background:#006f77;
                 color:white;
-                padding:30px;
+                padding:16px;
                 border-radius:12px;
                 text-align:center;
-                font-size:20px;
+                font-size:16px;
                 font-weight:500;
-                margin-top:15px;
-                margin-bottom:25px;
-                line-height:1.7;
+                margin-top:8px;
+                margin-bottom:15px;
+                line-height:1.5;
             ">
                 {item["caption"]}
             </div>
             """,
             unsafe_allow_html=True
         )
-
-    st.write("")
 # ---------------------------------------------------------
 # TABS
 # ---------------------------------------------------------
