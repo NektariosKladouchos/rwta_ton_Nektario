@@ -238,7 +238,7 @@ def load_screenshots(folder):
 # ---------------------------------------------------------
 # CAROUSEL
 # ---------------------------------------------------------
-def render_carousel(title, items, key_prefix):
+def render_carousel(title, items, key_prefix, max_height=430):
 
     if not items:
         return
@@ -256,10 +256,7 @@ def render_carousel(title, items, key_prefix):
     # STEP TITLE
     # ==========================================
 
-    st.markdown(
-        f"### Βήμα {idx} από {len(items)}"
-    )
-
+    st.markdown(f"### Βήμα {idx} από {len(items)}")
     st.progress(idx / len(items))
 
     # ==========================================
@@ -305,20 +302,39 @@ def render_carousel(title, items, key_prefix):
     st.write("")
 
     # ==========================================
-    # IMAGE
+    # IMAGE (σταθερό ύψος — ίδιο μέγεθος όλες)
     # ==========================================
 
-    col1, col2, col3 = st.columns([1, 6, 1])
+    b64 = img_to_base64(item["img"])
 
-    with col2:
-
-        st.image(
-            item["img"],
-            width=780
+    if b64:
+        st.markdown(
+            f"""
+            <div style="
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+            ">
+                <img src="data:image/png;base64,{b64}" style="
+                    max-height:{max_height}px;
+                    max-width:100%;
+                    width:auto;
+                    height:auto;
+                    object-fit:contain;
+                    border-radius:12px;
+                    box-shadow:0 4px 12px rgba(0,0,0,0.10);
+                    display:block;
+                ">
+            </div>
+            """,
+            unsafe_allow_html=True
         )
+    else:
+        st.image(item["img"], width=780)
 
     # ==========================================
-    # DESCRIPTION
+    # DESCRIPTION (αμέσως κάτω, πάντα ορατό)
     # ==========================================
 
     if item["caption"]:
@@ -333,7 +349,7 @@ def render_carousel(title, items, key_prefix):
                 text-align:center;
                 font-size:16px;
                 font-weight:500;
-                margin-top:8px;
+                margin-top:10px;
                 margin-bottom:15px;
                 line-height:1.5;
             ">
@@ -342,6 +358,15 @@ def render_carousel(title, items, key_prefix):
             """,
             unsafe_allow_html=True
         )
+
+    # ==========================================
+    # ΜΕΓΕΘΥΝΣΗ (προαιρετική)
+    # ==========================================
+
+    if b64:
+        with st.expander("🔍 Μεγέθυνση εικόνας"):
+            st.image(item["img"], use_container_width=True)
+
 # ---------------------------------------------------------
 # TABS
 # ---------------------------------------------------------
