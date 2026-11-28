@@ -236,9 +236,76 @@ def load_screenshots(folder):
     return items
 
 # ---------------------------------------------------------
-# CAROUSEL
+# CAROUSEL — Streamlit elements + 1 μικρό CSS snippet
+# (μόνο για το χρώμα του caption — το Streamlit δεν έχει
+# έτοιμο χρωματιστό κουτί)
 # ---------------------------------------------------------
-def render_carousel(title, items, key_prefix):
+import streamlit as st
+from PIL import Image
+
+_caption_css_injected = False
+
+
+def inject_caption_css():
+    """Μικρό CSS (μόνο 1 φορά) για το κουτί του caption:
+    petrol φόντο (#006f77), άσπρα γράμματα, στρογγυλεμένες γωνίες.
+    Δουλεύει με το st.container(key="...") του Streamlit >= 1.39,
+    που παράγει την κλάση .st-key-<key>."""
+
+    global _caption_css_injected
+
+    if _caption_css_injected:
+        return
+
+    st.markdown(
+        """
+        <style>
+        .st-key-carousel_caption {
+            background: #006f77;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        .st-key-carousel_caption * {
+            color: white !important;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+    _caption_css_injected = True
+
+
+def load_fit_image(img_path, max_height):
+    """Ανοίγει την εικόνα και τη μικραίνει ώστε να χωράει
+    ΠΑΝΤΑ μέσα στο ίδιο κουτί (max_width x max_height).
+    Όλες οι εικόνες εμφανίζονται έτσι στο ίδιο μέγεθος."""
+
+    try:
+        img = Image.open(img_path)
+        img = img.convert("RGB")
+    except Exception:
+        return None
+
+    max_width = int(max_height * 1.8)
+
+    w, h = img.size
+    scale = min(max_width / w, max_height / h, 1.0)
+
+    new_w = max(1, int(w * scale))
+    new_h = max(1, int(h * scale))
+
+    return img.resize((new_w, new_h), Image.LANCZOS)
+
+
+def render_carousel(title, items, key_prefix, max_height=430):
 
     if not items:
         return
@@ -256,10 +323,7 @@ def render_carousel(title, items, key_prefix):
     # STEP TITLE
     # ==========================================
 
-    st.markdown(
-        f"### Βήμα {idx} από {len(items)}"
-    )
-
+    st.markdown(f"### Βήμα {idx} από {len(items)}")
     st.progress(idx / len(items))
 
     # ==========================================
@@ -300,48 +364,56 @@ def render_carousel(title, items, key_prefix):
             st.session_state[state_key] += 1
             st.rerun()
 
-    item = items[idx - 1]
+    # ==========================================
+    # ΜΠΑΡΑ ΜΕΤΑΒΑΣΗΣ (jump σε οποιοδήποτε βήμα)
+    # ==========================================
+
+    st.select_slider(
+        "Μετάβαση σε βήμα:",
+        options=list(range(1, len(items) + 1)),
+        key=state_key
+    )
+
+    item = items[st.session_state[state_key] - 1]
 
     st.write("")
 
     # ==========================================
-    # IMAGE
+    # IMAGE (σταθερό μέγεθος)
     # ==========================================
 
-    col1, col2, col3 = st.columns([1, 6, 1])
+    fitted = load_fit_image(item["img"], max_height)
 
-    with col2:
-
-        st.image(
-            item["img"],
-            width=780
-        )
+    if fitted is not None:
+        st.image(fitted)
+    else:
+        st.warning("⚠️ Δεν βρέθηκε η εικόνα του βήματος.")
 
     # ==========================================
-    # DESCRIPTION
+    # CAPTION (petrol κουτί, άσπρα γράμματα,
+    # στρογγυλεμένες γωνίες — αμέσως κάτω, πάντα ορατό)
     # ==========================================
 
     if item["caption"]:
 
-        st.markdown(
-            f"""
-            <div style="
-                background:#006f77;
-                color:white;
-                padding:16px;
-                border-radius:12px;
-                text-align:center;
-                font-size:16px;
-                font-weight:500;
-                margin-top:8px;
-                margin-bottom:15px;
-                line-height:1.5;
-            ">
-                {item["caption"]}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        inject_caption_css()
+
+        with st.container(key="carousel_caption"):
+            st.write(item["caption"])
+
+    # ==========================================
+    # ΜΕΓΕΘΥΝΣΗ (προαιρετική)
+    # ==========================================
+
+    with st.expander("🔍 Μεγέθυνση εικόνας"):
+
+        big = load_fit_image(item["img"], max_height=900)
+
+        if big is not None:
+            st.image(big)
+        else:
+            st.image(item["img"])
+
 # ---------------------------------------------------------
 # TABS
 # ---------------------------------------------------------
