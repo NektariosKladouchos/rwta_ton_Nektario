@@ -580,7 +580,7 @@ with tab2:
         else:
 
             choice_prog = st.selectbox(
-                "Επιλέξτε διαδικασία:",
+                "Επιλέξτε μάθημα:",
                 entries,
                 format_func=lambda x: x.replace(
                     "_",
