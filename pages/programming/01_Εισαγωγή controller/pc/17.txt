@@ -3,21 +3,21 @@
 Δείχνει 
 
 1. Γεγονότα Z-Wave
-Ένταξη νέας συσκευής (Inclusion)
-Αφαίρεση συσκευής (Exclusion)
-Αποτυχία επικοινωνίας
+Ένταξη νέας συσκευής (Inclusion),
+Αφαίρεση συσκευής (Exclusion),
+Αποτυχία επικοινωνίας,
 Επανεκκίνηση δικτύου Z-Wave
-Αναγνώριση νέων endpoints
+
 
 2. Εντολές από Scenes
 
 3. Quick Apps
 
 4. System Events
-Εκκίνηση controller
-Τερματισμός υπηρεσιών
-Firmware updates
-Backup διαδικασίες
+Εκκίνηση controller,
+Τερματισμός υπηρεσιών,
+Firmware updates,
+Backup διαδικασίες,
 Αλλαγές χρηστών
 
 5. Σφάλματα (Errors)
