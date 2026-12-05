@@ -1,1 +1,20 @@
+Γιατί είναι χρήσιμο
 
+Το Swagger επιτρέπει τη διασύνδεση του Controller με:
+
+Home Assistant
+
+Node-RED
+
+OpenHAB
+
+KNX Gateways
+
+Crestron
+
+Control4
+
+RTI
+
+εφαρμογές κινητών και
+web εφαρμογές
